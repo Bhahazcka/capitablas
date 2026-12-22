@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#4E7A51" />
+  <title>CapiTablas - Aprende las Tablas con Capibaras</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="fiesta.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Cabecera -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-badge">🐾 CapiTablas</span>
+        <span class="brand-sub">Tablas del 1 al 10</span>
+      </div>
+      <div class="header-actions">
+        <button id="btnToggleVoice" class="icon-btn" title="Activar/Desactivar voz" aria-label="Voz">🔊</button>
+        <button id="btnHome" class="icon-btn hidden" title="Volver al mapa de tablas" aria-label="Inicio">🏠</button>
+      </div>
+    </header>
+
+    <!-- Pantalla 1: Mapa de Tablas (1 al 10) -->
+    <main id="screenMap" class="screen active">
+      <section class="hero-card">
+        <div class="capi-avatar-wrap" id="mapCapiWrap">
+          <!-- SVG Capibara amigable -->
+          <svg class="capi-svg" viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="100" cy="162" rx="65" ry="12" fill="rgba(0,0,0,0.12)" />
+            <!-- Orejas -->
+            <ellipse cx="52" cy="52" rx="14" ry="18" transform="rotate(-20 52 52)" fill="#7A4E2D" />
+            <ellipse cx="54" cy="54" rx="8" ry="11" transform="rotate(-20 54 54)" fill="#4A2E1B" />
+            <ellipse cx="148" cy="52" rx="14" ry="18" transform="rotate(20 148 52)" fill="#7A4E2D" />
+            <ellipse cx="146" cy="54" rx="8" ry="11" transform="rotate(20 146 54)" fill="#4A2E1B" />
+            <!-- Cuerpo / Cabeza -->
+            <rect x="38" y="45" width="124" height="108" rx="52" fill="#A67246" />
+            <!-- Hocico -->
+            <rect x="62" y="88" width="76" height="54" rx="26" fill="#8C5B34" />
+            <!-- Ojos -->
+            <ellipse cx="66" cy="78" rx="7" ry="9" fill="#2B1B10" />
+            <circle cx="64" cy="75" r="2.5" fill="#FFFFFF" />
+            <ellipse cx="134" cy="78" rx="7" ry="9" fill="#2B1B10" />
+            <circle cx="132" cy="75" r="2.5" fill="#FFFFFF" />
+            <!-- Nariz y boca -->
+            <ellipse cx="86" cy="102" rx="5" ry="4" fill="#2B1B10" />
+            <ellipse cx="114" cy="102" rx="5" ry="4" fill="#2B1B10" />
+            <path d="M 100 106 L 100 118 M 88 122 Q 100 130 112 122" stroke="#2B1B10" stroke-width="4" stroke-linecap="round" fill="none" />
+            <!-- Mejillas -->
+            <ellipse cx="54" cy="96" rx="10" ry="6" fill="#F28B82" opacity="0.65" />
+            <ellipse cx="146" cy="96" rx="10" ry="6" fill="#F28B82" opacity="0.65" />
+            <!-- Mandarina en la cabeza -->
+            <circle cx="100" cy="36" r="16" fill="#FF8C24" />
+            <ellipse cx="100" cy="21" rx="8" ry="4" fill="#4E7A51" />
+            <path d="M 100 20 L 100 14" stroke="#3B5E3D" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="hero-text">
+          <h1>¡Hola! Soy Capi 🍊</h1>
+          <p id="mapGreeting">Elige una tabla para escucharla, repetirla y ganar tu medalla.</p>
+          <div class="progress-summary">
+            <span id="starsCounter">⭐ 0 / 10 Tablas dominadas</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="tables-grid" id="tablesGrid" aria-label="Selector de tablas de multiplicar">
+        <!-- Se genera dinámicamente del 1 al 10 -->
+      </section>
+    </main>
+
+    <!-- Pantalla 2: Zona de Entrenamiento y Juego -->
+    <main id="screenGame" class="screen">
+      <!-- Barra superior de fases -->
+      <div class="phase-bar">
+        <div class="phase-pill" id="pillPhase1">1. Escucha</div>
+        <div class="phase-pill" id="pillPhase2">2. Practica</div>
+        <div class="phase-pill" id="pillPhase3">3. Maestría</div>
+      </div>
+
+      <!-- Tarjeta del Capibara Profesor -->
+      <section class="teacher-card">
+        <div class="teacher-capi" id="gameCapiAnim">
+          <svg class="capi-svg-sm" viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="52" cy="52" rx="14" ry="18" transform="rotate(-20 52 52)" fill="#7A4E2D" />
+            <ellipse cx="148" cy="52" rx="14" ry="18" transform="rotate(20 148 52)" fill="#7A4E2D" />
+            <rect x="38" y="45" width="124" height="108" rx="52" fill="#A67246" />
+            <rect x="62" y="88" width="76" height="54" rx="26" fill="#8C5B34" />
+            <ellipse cx="66" cy="78" rx="7" ry="9" fill="#2B1B10" />
+            <circle cx="64" cy="75" r="2.5" fill="#FFFFFF" />
+            <ellipse cx="134" cy="78" rx="7" ry="9" fill="#2B1B10" />
+            <circle cx="132" cy="75" r="2.5" fill="#FFFFFF" />
+            <ellipse cx="86" cy="102" rx="5" ry="4" fill="#2B1B10" />
+            <ellipse cx="114" cy="102" rx="5" ry="4" fill="#2B1B10" />
+            <path d="M 100 106 L 100 118 M 88 122 Q 100 130 112 122" stroke="#2B1B10" stroke-width="4" stroke-linecap="round" fill="none" />
+            <circle cx="100" cy="36" r="15" fill="#FF8C24" />
+            <ellipse cx="100" cy="21" rx="7" ry="3.5" fill="#4E7A51" />
+          </svg>
+        </div>
+        <div class="speech-bubble">
+          <p id="capiSpeechText">¡Vamos a aprender juntos!</p>
+        </div>
+      </section>
+
+      <!-- SUBVISTA A: Fase 1 - Escucha y Repite -->
+      <section id="viewListen" class="game-view">
+        <div class="listen-header">
+          <h2 id="listenTitle">Tabla del 1</h2>
+          <button id="btnRepeatAll" class="btn btn-secondary">🔊 Escuchar de nuevo</button>
+        </div>
+        <div id="listenList" class="listen-list">
+          <!-- Lista de 1x1 hasta 1x10 -->
+        </div>
+        <div class="bottom-cta">
+          <button id="btnStartPractice" class="btn btn-primary btn-lg">¡Ya la escuché! Pasar a Practicar 🚀</button>
+        </div>
+      </section>
+
+      <!-- SUBVISTA B: Fases 2 y 3 - Pregunta con Micrófono + Botones -->
+      <section id="viewQuiz" class="game-view hidden">
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-info">
+            <span id="quizStageLabel">Práctica Guiada</span>
+            <span id="quizCounterLabel">1 / 10</span>
+          </div>
+          <div class="progress-track">
+            <div id="quizProgressBar" class="progress-fill" style="width: 10%"></div>
+          </div>
+        </div>
+
+        <div class="question-box">
+          <button id="btnSpeakQuestion" class="speak-q-btn" title="Repetir pregunta en voz alta">🔊</button>
+          <div id="questionText" class="question-math">3 × 4 = ?</div>
+          <div id="heardText" class="heard-feedback">Toca el micrófono y di el resultado</div>
+        </div>
+
+        <!-- Botón Gigante de Micrófono -->
+        <div class="mic-zone">
+          <button id="btnMic" class="mic-btn" aria-label="Responder hablando">
+            <span class="mic-icon">🎤</span>
+            <span id="micLabel" class="mic-text">Hablar respuesta</span>
+          </button>
+          <p id="micSupportNote" class="mic-note">También puedes tocar el número correcto abajo 👇</p>
+        </div>
+
+        <!-- Opciones táctiles grandes (siempre disponibles como apoyo) -->
+        <div id="optionsGrid" class="options-grid">
+          <!-- 4 botones con opciones -->
+        </div>
+      </section>
+
+      <!-- SUBVISTA C: Resultado de la Tabla -->
+      <section id="viewResult" class="game-view hidden">
+        <div class="result-card">
+          <div id="resultBadge" class="result-badge">🏅</div>
+          <h2 id="resultTitle">¡Tabla Dominada!</h2>
+          <p id="resultDesc">Respondiste 10 de 10 correctamente.</p>
+          <div class="result-actions">
+            <button id="btnRetryTable" class="btn btn-secondary">🔄 Repetir esta tabla</button>
+            <button id="btnNextTable" class="btn btn-primary btn-lg">Siguiente Tabla ➡️</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pie de página obligatorio -->
+    <footer class="app-footer">
+      Copyright 2027. By TechRep SRL. All rights reserved.
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="progreso.js"></script>
+</body>
+</html>
